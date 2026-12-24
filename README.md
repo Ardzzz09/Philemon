@@ -45,9 +45,24 @@ Press **Esc** in a game (or **View + left stick click** on a gamepad) to pause i
 
 You need a complete `.cue` + `.bin` copy that you made from your own disc. Philemon checks it before building. Please do not ask for game files here.
 
-## Build Philemon
+## Download and play
 
-You need 64-bit Windows 10 or 11, [Git](https://git-scm.com/), [Python 3.10+](https://www.python.org/) and [Rust](https://rustup.rs/).
+You need 64-bit Windows 10 or 11 and your own disc. Nothing else has to be installed.
+
+1. Download `Philemon.exe` from [Releases](https://github.com/Ardzzz09/Philemon/releases/latest), open it and pick a game.
+2. Choose the `.cue` file of your disc, or drop it on the window.
+3. Press **Build**. It can take from a few minutes to half an hour, depending on the game and your PC, and needs about 6 GB of free space while it works.
+4. Press **Play**. There is a shortcut on your desktop too.
+
+Building again keeps your saves, settings and controls.
+
+The program is not code-signed, so Windows may show "Windows protected your PC" the first time. Only continue if you downloaded it from this page. Each release lists its SHA-256 so you can check the file.
+
+![Building a game](docs/images/building.png)
+
+## For developers: build Philemon yourself
+
+Players do not need this. You need 64-bit Windows 10 or 11, [Git](https://git-scm.com/), [Python 3.10+](https://www.python.org/) and [Rust](https://rustup.rs/).
 
 ```bat
 git clone https://github.com/Ardzzz09/Philemon.git
@@ -57,17 +72,6 @@ python tools/release.py
 ```
 
 `setup.py` downloads the recompiler and compiler at fixed versions, checks them, and puts them in `payload/`. `release.py` creates `dist/Philemon.exe`, a single file that then works without internet, Python or Rust.
-
-## Play
-
-1. Open `Philemon.exe` and pick a game.
-2. Choose the `.cue` file of your disc, or drop it on the window.
-3. Press **Build**. It takes several minutes and about 6 GB of free space while it works.
-4. Press **Play**. There is a shortcut on your desktop too.
-
-Building again keeps your saves, settings and controls.
-
-![Building a game](docs/images/building.png)
 
 ## Made with Claude Code
 

@@ -13,7 +13,9 @@ def clean(i):
 
 
 os.makedirs('dist', exist_ok=True)
-subprocess.run(['cargo', 'build', '--release', '--locked', '--features', 'custom-protocol'], cwd='app', check=True)
+home = os.path.expanduser('~')  # keep the builder's own folders out of the program
+env = dict(os.environ, RUSTFLAGS=f'--remap-path-prefix={home}=home --remap-path-prefix={ROOT}=philemon')
+subprocess.run(['cargo', 'build', '--release', '--locked', '--features', 'custom-protocol'], cwd='app', check=True, env=env)
 exe, tar = os.path.join('app', 'target', 'release', 'Philemon.exe'), os.path.join('dist', 'payload.tar')
 with tarfile.open(tar, 'w', format=tarfile.PAX_FORMAT) as t:
     for n in sorted(os.listdir('payload')): t.add('payload/' + n, n, filter=clean)
