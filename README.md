@@ -90,7 +90,14 @@ Commits made with it carry a `Co-Authored-By: Claude` line. Philemon is an indep
 
 ## Acknowledgements
 
-- **Claude Code**, by Anthropic, for the work described above.
+### To Claude
+
+> Thank you, Claude. I brought the idea and the love for these games, and you worked with me to make it real: the code, the menus, the fixes, and every "keep going" along the way. This project exists because we built it together.
+>
+> Ardzzz09
+
+### To everyone else
+
 - **Matthew Stanley and the RetroPortingToolKit contributors**, for PSXRecomp, recomp-ui and the toolchain. Philemon would not exist without them.
 - **The PCSX-Redux authors**, for OpenBIOS.
 - **The LLVM, MinGW-w64, SDL, Dear ImGui and Tauri projects**, for the tools underneath.
