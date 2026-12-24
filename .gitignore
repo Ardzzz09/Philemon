@@ -1,0 +1,32 @@
+# downloaded or generated
+/.cache/
+/payload/
+/dist/
+/work/
+target/
+__pycache__/
+*.pyc
+
+# game data must never be committed
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.pbp
+*.ecm
+*.mcr
+*.mcd
+*.srm
+*.state
+*.sav
+SLUS_*
+SCUS_*
+scph*
+disc/
+saves/
+build/
+captures*.json
+overlay_captures*
+*.log
+app/gen/

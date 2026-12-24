@@ -1,0 +1,47 @@
+format_version = 5
+id = "persona2.enhancement.frame-interpolation"
+version = "1.0.0"
+name = "Frame Interpolation"
+author = "Philemon contributors"
+description = "Draws in-between images between two real frames. The game keeps its original speed."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-01158"
+
+[[feature]]
+id = "frame-interpolation"
+name = "Frame Interpolation"
+description = "Shows in-between images at the selected frame rate. Only primitives that match exactly between the two real frames move; everything else keeps the original image."
+group = "Display"
+default_enabled = true
+
+[[option]]
+feature = "frame-interpolation"
+id = "frame-rate"
+label = "Frame rate"
+description = "Presentation target. Gameplay keeps its original speed. 60 keeps the original frame rate."
+group = "Display"
+type = "choice"
+default = "120"
+
+[[option.choice]]
+value = "display"
+label = "Display refresh rate"
+
+[[option.choice]]
+value = "144"
+label = "144"
+
+[[option.choice]]
+value = "120"
+label = "120"
+
+[[option.choice]]
+value = "60"
+label = "60"
+
+[[plugin]]
+feature = "frame-interpolation"
+id = "persona2.frame-interpolation"

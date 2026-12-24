@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Philemon</title>
+<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="app.css"></head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas>
+<header data-tauri-drag-region>
+  <div class="brand" data-tauri-drag-region><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#fly"/></svg><b data-tauri-drag-region>Philemon</b></div>
+  <button class="gear" id="gear"><kbd>Esc</kbd> Settings</button>
+  <div class="win"><button id="w-min" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button><button id="w-max" aria-label="Maximize"><svg viewBox="0 0 12 12"><path d="M1.5 1.5h9v9h-9z"/></svg></button><button id="w-close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9m0-9l-9 9"/></svg></button></div>
+</header>
+<main id="stage">
+  <section class="world" id="w1">
+    <svg class="art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art1"/></svg>
+    <button class="open" id="open1"><span class="name">Persona</span><span class="year" data-t="sub1"></span><span class="chip" id="chip-p1"></span></button>
+    <div class="panel" id="panel1"></div>
+  </section>
+  <section class="world" id="w2">
+    <svg class="art" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#art2"/></svg>
+    <button class="open" id="open2"><span class="name">Persona 2</span><span class="year" data-t="sub2"></span><span class="chip" id="chip-p2"></span></button>
+    <div class="panel" id="panel2"></div>
+  </section>
+</main>
+<section id="rite" hidden aria-live="polite">
+  <div class="moonbox"><svg viewBox="-110 -110 220 220" aria-hidden="true"><use href="#moonface"/><path id="shade"/></svg></div>
+  <div class="tale"><h1 id="r-title"></h1><p id="r-step"></p>
+    <div class="phases" id="phases" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+    <p class="small" id="r-time"></p><div class="row" id="r-acts"></div></div>
+</section>
+<section id="opts" hidden role="dialog" aria-modal="true" aria-label="Settings">
+  <nav><h2>Settings</h2><div id="o-games" role="group" aria-label="Game"></div><div id="o-tabs"></div><button class="back" data-o="close">Close <kbd>Esc</kbd></button></nav>
+  <div id="o-page" tabindex="-1"></div><p id="o-help" aria-live="polite"></p>
+  <div id="o-catch" hidden><p></p></div>
+</section>
+<div id="toast" role="status" hidden></div>
+<div id="drop" hidden><p data-t="drop"></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e2b04a"/><stop offset="1" stop-color="#8a5418"/></linearGradient>
+  <g id="fly"><g id="wing"><path d="M58 46C50 20 24 4 6 8c-4 18 6 40 30 44-14 2-20 14-14 28 8 14 30 6 36-22z" fill="url(#gold)"/><path d="M56 46C46 28 30 16 14 15c1 14 12 28 40 34M54 54c-12 2-22 8-24 20 12 4 22-6 25-17" fill="none" stroke="#5a2f0c" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="26" r="4.5" fill="#1a2470"/><circle cx="34" cy="70" r="3.4" fill="#1a2470"/></g><use href="#wing" transform="matrix(-1 0 0 1 120 0)"/><path d="M60 38c3 0 4 6 4 18s-2 24-4 28c-2-4-4-16-4-28s1-18 4-18zM59 38C56 28 50 22 44 21M61 38c3-10 9-16 15-17" fill="#3a1c08" stroke="#f3cf7a" stroke-width="1.6" stroke-linecap="round"/></g>
+
+  <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14040a"/><stop offset=".55" stop-color="#5c0d18"/><stop offset="1" stop-color="#1a0508"/></linearGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#e3d3bd"/><stop offset="1" stop-color="#a58a72"/></linearGradient>
+  <linearGradient id="dusk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d1420"/><stop offset="1" stop-color="#2b0610"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#e2553a" stop-opacity=".75"/><stop offset=".5" stop-color="#a31524" stop-opacity=".4"/><stop offset="1" stop-color="#a31524" stop-opacity="0"/></radialGradient>
+  <g id="mask">
+    <path d="M400 150c-118 0-196 62-200 176-3 92 24 196 78 268 36 48 78 82 122 86z" fill="url(#bone)"/>
+    <path d="M400 150c118 0 196 62 200 176 3 92-24 196-78 268-36 48-78 82-122 86z" fill="url(#dusk)"/>
+    <path d="M400 150c118 0 196 62 200 176 3 92-24 196-78 268-36 48-78 82-122 86" fill="none" stroke="#f0b95a" stroke-width="5"/>
+    <path d="M242 372c34-40 92-44 126-4-32 36-90 42-126 4z" fill="#12040a"/><path d="M558 372c-34-40-92-44-126-4 32 36 90 42 126 4z" fill="#f4bf55"/><circle cx="494" cy="371" r="17" fill="#2b0610"/>
+    <path d="M226 322c40-46 104-54 152-20-50-10-104-6-152 20z" fill="#8a1624"/><path d="M574 322c-40-46-104-54-152-20 50-10 104-6 152 20z" fill="#f0b95a"/>
+    <path d="M400 372l-34 118c10 14 22 18 34 18z" fill="#c9b49c"/><path d="M400 372l34 118c-10 14-22 18-34 18z" fill="#4a0b16"/>
+    <path d="M300 556c32 4 70-10 100-10v34c-40 14-74 4-100-24z" fill="#8a1624"/><path d="M500 548c-28 22-64 8-100-2v34c44 6 84 0 100-32z" fill="#f0b95a"/>
+    <path d="M286 400c-6 40-10 72 2 104 10-30 8-66 6-104z" fill="#8a1624"/>
+    <path d="M400 150l-16 62 26 44-30 62 28 40-14 60 20 66-24 58 16 60-12 78" fill="none" stroke="#12040a" stroke-width="9" stroke-linejoin="bevel"/>
+    <path d="M384 212l-52-18M410 256l58-24M380 318l-44 10M414 484l44 12" fill="none" stroke="#12040a" stroke-width="4"/>
+  </g>
+  <g id="art1"><rect width="800" height="900" fill="url(#s1)"/><circle cx="400" cy="400" r="430" fill="url(#halo)"/>
+    <g fill="none" stroke="#e08a3a" stroke-opacity=".34" stroke-width="2"><circle cx="400" cy="400" r="352"/><circle cx="400" cy="400" r="334"/><path d="M400 48l305 528H95zM400 752L95 224h610z"/></g>
+    <path d="M0 900V640c60 10 80 60 130 70s90-30 130 20 70 40 140 40 110-60 160-40 60 50 120 30 80-70 120-90v230z" fill="#0c0306" opacity=".85"/>
+    <use href="#mask"/></g>
+
+  <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07081c"/><stop offset=".6" stop-color="#1d2a6b"/><stop offset="1" stop-color="#5a63b8"/></linearGradient>
+  <radialGradient id="lune" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#f1dc9c"/><stop offset="1" stop-color="#b98a4a"/></radialGradient>
+  <g id="moonface"><circle r="100" fill="url(#lune)"/><g fill="#a97c42" opacity=".42"><path d="M-52-46c18-20 50-18 56 0s-14 22-30 34-38-10-26-34z"/><ellipse cx="38" cy="-38" rx="18" ry="13"/><path d="M8 14c22-12 50-4 52 18S36 66 18 58-10 26 8 14z"/><ellipse cx="-42" cy="34" rx="24" ry="17"/><circle cx="-8" cy="76" r="10"/><circle cx="70" cy="2" r="8"/></g></g>
+  <g id="art2"><rect width="800" height="900" fill="url(#s2)"/>
+    <g fill="#dfe6ff"><circle cx="90" cy="120" r="2.4"/><circle cx="180" cy="60" r="1.6"/><circle cx="700" cy="90" r="2.2"/><circle cx="640" cy="200" r="1.4"/><circle cx="60" cy="300" r="1.8"/><circle cx="740" cy="330" r="2"/><circle cx="250" cy="150" r="1.2"/></g>
+    <g transform="translate(410 330) scale(2.35)"><use href="#moonface"/></g>
+    <path d="M236 176c120 60 240 210 330 330l-46 30c-70-140-180-270-284-360z" fill="#c4122f"/><path d="M566 506l-20 130-26-100z" fill="#c4122f"/><path d="M300 214c90 60 170 170 226 280" fill="none" stroke="#ff6a5c" stroke-width="5" opacity=".7"/>
+    <path d="M0 900V610h54v-70h62v96h40V498h16v-44h20v44h38v150h36v-92h84v120h44V566l40-46 40 46v96h52V470h70v180h40V560h58v70h40V520h66v380z" fill="#0f1546"/>
+    <path d="M0 900V720h90v-46h70v80h70v-60h96v90h84v-70h70v50h90v-88h76v70h84v-50h70v204z" fill="#070a26"/>
+    <g fill="#f6cf6a"><path d="M20 760h12v16H20zM54 790h12v16H54zM112 700h12v16h-12zM252 720h12v16h-12zM284 760h12v16h-12zM506 750h12v16h-12zM592 700h12v16h-12zM592 736h12v16h-12zM750 720h12v16h-12zM430 760h12v16h-12z"/></g></g>
+</defs></svg>
+<script src="options.js"></script>
+<script src="app.js"></script></body></html>

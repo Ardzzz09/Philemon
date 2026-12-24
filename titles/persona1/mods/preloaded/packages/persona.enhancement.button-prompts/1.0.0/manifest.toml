@@ -1,0 +1,22 @@
+format_version = 5
+id = "persona.enhancement.button-prompts"
+version = "1.0.0"
+name = "Button Prompts"
+author = "Philemon contributors"
+description = "Messages name the control you have bound instead of the console's symbols. Uses the 8 MB RAM map; savestates made with it off do not load with it on."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLUS-00339"
+
+[[feature]]
+id = "button-prompts"
+name = "Button Prompts"
+description = "Messages name your own keys or gamepad buttons."
+group = "Game"
+default_enabled = true
+
+[[plugin]]
+feature = "button-prompts"
+id = "persona.button-prompts"

@@ -1,0 +1,36 @@
+# Shared optimized release builder; run psxrecomp/tools/package_title_release.py --channel public.
+# Requires the title disc for generation and fresh private boot training.
+schema = 1
+
+[product]
+name = "Persona_2_-_Eternal_Punishment__USA___Bonus_Disc_"
+display_name = "Persona 2 - Eternal Punishment (USA) (Bonus Disc)"
+exe_name = "Persona_2_-_Eternal_Punishment__USA___Bonus_Disc_"
+version_file = "VERSION"
+
+[build]
+cmake_args = ["-DPSX_SDL_BACKEND=SDL3", "-DPSX_PGXP_VARIANT=OFF"]
+# Selective PGO defaults on for supported native GNU/Ninja toolchains. Do not
+# add per-title profile paths or reuse another build's training data.
+
+[aot]
+mode = "none"
+# Add a reviewed title AOT profile when one exists; the generic scaffold does
+# not invent title-specific overlay coverage.
+
+[overlay_toolchain]
+ship = false
+
+[payload]
+start_here = "packaging/release/START_HERE.txt"
+files = ["README.md"]
+
+[linux]
+desktop_file = "packaging/linux/Persona_2_-_Eternal_Punishment__USA___Bonus_Disc_.desktop"
+icon = "psxrecomp/assets/psxrecomp.png"
+payload_dir = "Persona_2_-_Eternal_Punishment__USA___Bonus_Disc_"
+env_prefix = "PSX_PERSONA_2___ETERNAL_PUNISHMENT__USA___BONUS_DISC_"
+
+[diagnostics]
+game_id = "SLUS-01339"
+package_id = "slus-01339.diagnostics"

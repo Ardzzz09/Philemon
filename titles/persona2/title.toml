@@ -1,0 +1,5 @@
+[title]
+
+[build]
+hook_globs = ["src/mods/*.c", "src/mods/*.cpp"]
+c11_atomic_sources = ["src/mods/persona_fi_plugin.c"]

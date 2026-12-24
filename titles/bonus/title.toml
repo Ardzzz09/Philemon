@@ -1,0 +1,3 @@
+[title]
+[build]
+hook_globs = ["src/mods/*.c", "src/mods/*.cpp"]

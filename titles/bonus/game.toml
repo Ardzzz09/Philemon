@@ -1,0 +1,56 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Persona 2 - Eternal Punishment (USA) (Bonus Disc)"
+id = "SLUS-01339"
+players = 2
+exe = "disc/SLUS_013.39"
+disc = "disc/Persona 2 - Eternal Punishment (USA) (Bonus Disc).cue"
+load_address = "0x80010000"
+entry_pc = "0x800227C0"
+text_size = "0x00036000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Persona 2 - Eternal Punishment (USA) (Bonus Disc).bin"
+cue_name = "Persona 2 - Eternal Punishment (USA) (Bonus Disc).cue"
+boot_exe = "SLUS_013.39"
+known_sizes = [315930048]
+known_md5 = [
+  "89a093f301ed5e9f52cd7caaf6fc1ba0",
+]
+known_sha1 = [
+  "6394671b85f87a7a44016675c02c4d442015cdcd",
+]
+known_crc32 = [
+  "52cc7507",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Persona 2: Eternal Punishment - Bonus Disc"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+render_thread = true
+present_thread = true
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "9c087150a499c9e6970cb3ffcf78547826c021801fd6e843c76bd8318872fb9b"
