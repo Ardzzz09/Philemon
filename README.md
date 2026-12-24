@@ -69,12 +69,33 @@ Building again keeps your saves, settings and controls.
 
 ![Building a game](docs/images/building.png)
 
+## Made with Claude Code
+
+[Claude Code](https://claude.com/claude-code), Anthropic's coding agent, was essential to this project. [Ardzzz09](https://github.com/Ardzzz09) set the goals, made the decisions and played the games to find what was wrong. Claude Code did the engineering in conversation with them:
+
+- **Reverse engineering.** It found the routines behind drawing lists and messages, and mapped the code each game loads while it runs.
+- **Frame interpolation.** It wrote the mods that match shapes between two images and draw the ones in between.
+- **The in-game menu and the launcher**, including their code, interface and vector artwork.
+- **The builder and recipes** that turn a disc into a finished game without sharing any game data.
+- **Testing and documentation.** It ran the games in the background, checked its own changes and wrote these pages.
+
+Commits made with it carry a `Co-Authored-By: Claude` line. Philemon is an independent project, not an Anthropic product.
+
 ## More
 
 - [How it works](docs/HOW_IT_WORKS.md)
 - [Contributing](CONTRIBUTING.md)
 - [Legal notes and copyright contact](LEGAL.md)
 - [Third-party software](THIRD_PARTY.md)
+
+## Acknowledgements
+
+- **Claude Code**, by Anthropic, for the work described above.
+- **Matthew Stanley and the RetroPortingToolKit contributors**, for PSXRecomp, recomp-ui and the toolchain. Philemon would not exist without them.
+- **The PCSX-Redux authors**, for OpenBIOS.
+- **The LLVM, MinGW-w64, SDL, Dear ImGui and Tauri projects**, for the tools underneath.
+- **The designers of Barlow, Big Shoulders and IM Fell**, for the fonts.
+- **The original developers of the Persona games**, for the reason to do any of this. Please support the official releases.
 
 ## Licence
 
